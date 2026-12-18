@@ -79,10 +79,10 @@ test('exports the orienteering map as vectors, not as a picture of it', async ({
   // No image without hill shading: the map is paths.
   expect(text).not.toContain('/Subtype /Image');
   const content = pageContent(pdf);
-  // Contours in ISOM brown (#D15C00), stroked; the yellow of rough open land (#FFDD9B), filled.
+  // Contours in ISOM brown (#D07400), stroked; the yellow of rough open land (#FFE1AA), filled.
   // Colour components are written to two decimals.
-  expect(content).toMatch(/^0\.82 0\.36 0\.? RG$/m);
-  expect(content).toMatch(/^1\.? 0\.87 0\.61 rg$/m);
+  expect(content).toMatch(/^0\.82 0\.45 0\.? RG$/m);
+  expect(content).toMatch(/^1\.? 0\.88 0\.67 rg$/m);
   // Thousands of path segments, the deepest tiles' detail.
   expect(content.match(/ l\n/g)?.length ?? 0).toBeGreaterThan(10_000);
 });
