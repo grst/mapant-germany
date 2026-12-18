@@ -25,7 +25,7 @@ pullauta_processes: 16
 
 osm_chunk_size: 4
 
-attribution: 'LiDAR &copy; <a href="https://www.geoportal-th.de">GDI-Th</a>, dl-de/by-2-0'
+attribution: 'LiDAR &copy; <a href="https://geoportal.thueringen.de">GDI-Th</a>, dl-de/by-2-0'
 publish_mode: link
 
 map_title: 'mapant -- Thüringen'

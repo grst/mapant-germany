@@ -102,10 +102,10 @@ SACHSEN_DAV = "https://geocloud.landesvermessung.sachsen.de/public.php/dav/files
 BRANDENBURG_LISTING = "https://data.geobasis-bb.de/geobasis/daten/als/laz/"
 
 THUERINGEN_API = (
-    "https://geoportal.geoportal-th.de/gaialight-th/_apps/dladownload/"
+    "https://opengeodata.thueringen.de/gaialight-th/_apps/dladownload/"
     "_ajax/overview.php"
 )
-THUERINGEN_DL = "https://geoportal.geoportal-th.de/hoehendaten/LAS"
+THUERINGEN_DL = "https://opengeodata.thueringen.de/hoehendaten/LAS"
 # The portal's own object types; the year range is also the directory name.
 THUERINGEN_EPOCHS = {
     "dhm1": "2014-2019",
