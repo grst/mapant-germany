@@ -143,7 +143,7 @@ from an R2 bucket served at `mapant-tiles.orienteering-allgaeu.de`
 
 - **The style is a fork of isom-maplibre** (branch `fix/iof-colour-order` on top
   of upstream `3c8ee09`), packed into
-  `vendor/metsa-isom-maplibre-0.1.1-mapant.3.tgz` so the build needs nothing
+  `vendor/metsa-isom-maplibre-0.1.1-mapant.4.tgz` so the build needs nothing
   outside this repository. It stacks the symbols in the IOF colour order for
   ISOM 2017-2 ("IOF Map Specifications -- Printing and Colour Definitions",
   2022, §7), where upstream 0.1.0 did not: olive
