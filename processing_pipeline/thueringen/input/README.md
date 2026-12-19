@@ -9,10 +9,12 @@ Landesamt für Bodenmanagement und Geoinformation publishes as OpenData under
 ## Where it comes from
 
 The download app at
-<https://geoportal.geoportal-th.de/gaialight-th/_apps/dladownload/dl-dhm.html> is backed by a
+<https://opengeodata.thueringen.de/gaialight-th/_apps/dladownload/dl-dhm.html> is backed by a
 GeoJSON query API (`_ajax/overview.php`) that answers a bounding box with the tiles in it, and the
 files themselves are static, one ZIP per tile:
-`https://geoportal.geoportal-th.de/hoehendaten/LAS/las_2014-2019/las_<E>_<N>_1_th_2014-2019.zip`.
+`https://opengeodata.thueringen.de/hoehendaten/LAS/las_2014-2019/las_<E>_<N>_1_th_2014-2019.zip`.
+The portal moved from `geoportal.geoportal-th.de` to `opengeodata.thueringen.de` in 2026-12
+with the same paths and files; the old host now answers every URL with a 200 maintenance page.
 The API refuses queries with too many results, so `../../common/build_zip_tile_index.py` walks the
 state in 10 km boxes and quarters any box it refuses.
 

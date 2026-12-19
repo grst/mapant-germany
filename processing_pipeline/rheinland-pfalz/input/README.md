@@ -77,3 +77,16 @@ Regenerate (e.g. with a different `--batch-tb`) after rebuilding the index:
 ```sh
 uv run scripts/build_download_batches.py
 ```
+
+## Local mirror
+
+The tiles were pre-downloaded with the batch Metalinks above to
+`http://192.168.193.220:10200/rlp/batch1/` .. `batch4/`, and the production run reads
+`laz_tiles.local.csv`: the same rows, pointed at the mirror. Rebuild it after the index changes:
+
+```sh
+python3 scripts/build_local_tile_index.py input/laz_tiles.csv input/laz_tiles.local.csv
+```
+
+It checks each tile's size on the mirror against the index and leaves out any that is missing
+or differs (none on 2026-10-29). The SHA-256 stays in, so mapant-nf checks each tile as it lands.
