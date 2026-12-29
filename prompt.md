@@ -127,3 +127,10 @@ webapp accordingly.
 > `mapant-thueringen.pmtiles`, reach `[9.77, 50.1, 12.75, 51.74]` (outline box
 > + 0.1°) and GDI-Th dl-de/by-2-0 attribution. Typecheck and
 > `tests/states.spec.ts` pass. README left untouched.
+
+--------------------------------------------------------------------------------
+
+Also update the README
+
+> Added Thüringen download link (ca. 2.4 GB) and GDI-Th LiDAR attribution to
+> README.md and README.de.md, following the RLP entries.
