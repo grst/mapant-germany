@@ -113,7 +113,7 @@ All four publish usable point clouds; none serves a bare `.laz`.
   <https://www.geodaten.sachsen.de/batch-download-4719.html>.
 - **Thueringen** — three epochs (2010-13, 2014-19, 2020-25), delivered as ZIP
   through the `dladownload` app at
-  <https://geoportal.geoportal-th.de/gaialight-th/_apps/dladownload/dl-dhm.html>.
+  <https://opengeodata.thueringen.de/gaialight-th/_apps/dladownload/dl-dhm.html>.
   No static index.
 - **Berlin** — LAS 1.4, ~10 pts/m², 1 km tiles, dl-de/zero-2-0, but bundled
   into 8 regional ZIPs of 1–50 GB behind an ATOM feed
