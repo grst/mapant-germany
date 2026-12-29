@@ -91,7 +91,15 @@ export const STATES: FederalState[] = [
     reach: [11.79, 50.06, 15.13, 51.78],
     attribution: `© ${link('https://www.geodaten.sachsen.de', 'GeoSN')} (${DL_DE_BY})`,
   },
-  {id: 'DE-TH', name: 'Thüringen', status: 'free', crs: 'EPSG:25832'},
+  {
+    id: 'DE-TH',
+    name: 'Thüringen',
+    status: 'rendered',
+    crs: 'EPSG:25832',
+    archive: 'mapant-thueringen.pmtiles',
+    reach: [9.77, 50.1, 12.75, 51.74],
+    attribution: `© ${link('https://www.geoportal-th.de', 'GDI-Th')} (${DL_DE_BY})`,
+  },
   {
     id: 'DE-BE',
     name: 'Berlin',
