@@ -5,7 +5,7 @@ import {stubBasemap} from './basemap';
 /**
  * The external tile services are stubbed out: the tests are about the app, and
  * CI should not depend on (or hammer) openfreemap.org, the vector tile host or
- * Mapterhorn. The town names come from the site's own places.geojson.
+ * Mapterhorn. The town names come from the site's own places.geojson, read only once shown.
  */
 async function stubTiles(page: Page): Promise<void> {
   const png = Buffer.from(
@@ -161,4 +161,27 @@ test('the language survives the walk from the map to the about page', async ({pa
   await page.getByRole('link', {name: 'Über'}).click();
 
   await expect(page.getByRole('heading', {name: 'Datenquellen'})).toBeVisible();
+});
+
+test('reads the town names only once they are shown', async ({page}) => {
+  const requests: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().includes('places.geojson')) {
+      requests.push(request.url());
+    }
+  });
+
+  // Below the orienteering map's zooms, and with the layer off at them: nothing is read.
+  await page.goto('/#map=7/50.9/11.0&layers=l&lang=en');
+  await expect(page.locator('#map canvas')).toBeVisible();
+  await page.goto('/#map=13/50.9787/11.0328&layers=h&lang=en');
+  await page.reload();
+  await expect(page.locator('#map canvas')).toBeVisible();
+  await page.waitForTimeout(1000);
+  expect(requests).toHaveLength(0);
+
+  // Switched on at the map's zooms: read, once.
+  await page.getByRole('button', {name: 'Layers'}).click();
+  await page.locator('input[data-layer="l"]').check();
+  await expect.poll(() => requests.length).toBe(1);
 });
