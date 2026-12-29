@@ -117,20 +117,3 @@ modifications to karttapullautin or the mapant-nf pipeline.
 I feel loading the mapant tiles is a bit slow, while the openfreemap tiles load
 almost instantly. Diagnose what's the issue (network request, rendering, etc.).
 Propose potential solutions, but do not implement anything yet.
-
---------------------------------------------------------------------------------
-
-Mapant Thüringen is now available as mapant-thueringen.pmtiles. Update the
-webapp accordingly.
-
-> Set Thüringen to `rendered` in `webapp/src/states.ts` with archive
-> `mapant-thueringen.pmtiles`, reach `[9.77, 50.1, 12.75, 51.74]` (outline box
-> + 0.1°) and GDI-Th dl-de/by-2-0 attribution. Typecheck and
-> `tests/states.spec.ts` pass. README left untouched.
-
---------------------------------------------------------------------------------
-
-Also update the README
-
-> Added Thüringen download link (ca. 2.4 GB) and GDI-Th LiDAR attribution to
-> README.md and README.de.md, following the RLP entries.
