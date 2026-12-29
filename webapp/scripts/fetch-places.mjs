@@ -7,15 +7,24 @@
  *
  * Usage: npm run fetch-places
  */
-import {writeFileSync} from 'node:fs';
+import {readFileSync, writeFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 
 const OVERPASS_URL = 'https://overpass-api.de/api/interpreter';
-const OUTPUT = join(dirname(import.meta.dirname), 'public', 'places.geojson');
+const ROOT = dirname(import.meta.dirname);
+const OUTPUT = join(ROOT, 'public', 'places.geojson');
 
 // The states with a map archive (`archive` in src/states.ts), by their OSM administrative relations:
 // the names are drawn only at the orienteering map's zooms, so elsewhere they would never be seen.
-const MAPPED_STATES = ['DE-BY', 'DE-NW', 'DE-BE', 'DE-SL'];
+// Read from the source rather than listed here, so a newly rendered state is not forgotten. Within
+// one entry, no `}` comes between its id and its archive; a state without one is a single line
+// that closes before the next entry's archive could be reached.
+const STATES_SOURCE = readFileSync(join(ROOT, 'src', 'states.ts'), 'utf8');
+const MAPPED_STATES = [...STATES_SOURCE.matchAll(/id: '(DE-[A-Z]+)'[^}]*?archive:/g)].map((match) => match[1]);
+if (MAPPED_STATES.length === 0) {
+  throw new Error('Found no state with an archive in src/states.ts');
+}
+console.log(`States: ${MAPPED_STATES.join(', ')}`);
 const QUERY = `
 [out:json][timeout:300];
 area["ISO3166-2"~"^(${MAPPED_STATES.join('|')})$"]["admin_level"="4"]->.mapped;

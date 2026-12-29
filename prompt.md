@@ -117,3 +117,14 @@ modifications to karttapullautin or the mapant-nf pipeline.
 I feel loading the mapant tiles is a bit slow, while the openfreemap tiles load
 almost instantly. Diagnose what's the issue (network request, rendering, etc.).
 Propose potential solutions, but do not implement anything yet.
+
+--------------------------------------------------------------------------------
+
+In Thüringen (and potentially other federal states) the overlay of places' names
+does not work. Can you pls check?
+
+> Cause: `scripts/fetch-places.mjs` hardcoded the states (BY, NW, BE, SL), so
+> `public/places.geojson` had no names for RP, BB, SN, TH. The script now reads
+> the states with an `archive` from `src/states.ts`; regenerated (14,186 →
+> 23,750 places, 1.9 → 3.1 MB). All tests pass except
+> `print.spec.ts:60` (vector PDF export), which fails without the change too.
