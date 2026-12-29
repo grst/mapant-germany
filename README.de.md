@@ -47,6 +47,9 @@ werden:
 - Rheinland-Pfalz:
   [mapant-rlp.pmtiles](https://mapant-tiles.orienteering-allgaeu.de/mapant-rlp.pmtiles)
   (ca. 5,3 GB)
+- Thüringen:
+  [mapant-thueringen.pmtiles](https://mapant-tiles.orienteering-allgaeu.de/mapant-thueringen.pmtiles)
+  (ca. 2,4 GB)
 
 Wenn du eine andere Lizenz benötigst, [melde dich
 gerne](mailto:gregor@sturmcloud.org), um darüber zu sprechen.
@@ -66,6 +69,8 @@ gerne](mailto:gregor@sturmcloud.org), um darüber zu sprechen.
 - Sachsen LiDAR (© GeoSN
   ([dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0)))
 - Rheinland-Pfalz LiDAR (© GeoBasis-DE / LVermGeoRP
+  ([dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0)))
+- Thüringen LiDAR (© GDI-Th
   ([dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0)))
 - Grenzen der Bundesländer von [Natural
   Earth](https://www.naturalearthdata.com/) (gemeinfrei)
