@@ -1,4 +1,4 @@
-import {FullscreenControl, Map, NavigationControl, ScaleControl, setWorkerCount, setWorkerUrl} from 'maplibre-gl';
+import {FullscreenControl, GeoJSONSource, Map, NavigationControl, ScaleControl, setWorkerCount, setWorkerUrl} from 'maplibre-gl';
 import type {IControl} from 'maplibre-gl';
 // MapLibre parses tiles in web workers, whose script it loads from next to its own module -- which
 // a bundle does not have. Vite builds the worker with its dependencies and hands over the URL.
@@ -12,6 +12,8 @@ import {
   attributions,
   createStyle,
   MAP_MAX_ZOOM,
+  MAP_MIN_ZOOM,
+  PLACES_URL,
   OPTIONAL_STYLE_LAYERS,
   type OptionalLayer,
   type Visibility,
@@ -118,6 +120,25 @@ export function createMap(
   map.once('style.load', () => (styleReady = true));
   const whenStyleReady = (apply: () => void) => (styleReady ? apply() : map.once('style.load', apply));
 
+  // The town names are read only once they are drawn -- the layer on, and at the orienteering
+  // map's zooms -- rather than with the page. MapLibre's worker fetches and parses them.
+  let placesRequested = false;
+  const loadPlaces = () => {
+    if (placesRequested || !styleReady || !visible.places || map.getZoom() < MAP_MIN_ZOOM) {
+      return;
+    }
+    placesRequested = true;
+    map.getSource<GeoJSONSource>('places')?.setData(PLACES_URL);
+  };
+  map.once('style.load', loadPlaces);
+  map.on('zoomend', loadPlaces);
+  // A failed read is tried again at the next zoom or toggle rather than never.
+  map.on('error', (event) => {
+    if ((event as {sourceId?: string}).sourceId === 'places') {
+      placesRequested = false;
+    }
+  });
+
   const listeners = new Set<() => void>();
 
   return {
@@ -134,6 +155,7 @@ export function createMap(
           map.setLayoutProperty(id, 'visibility', visible[layer] ? 'visible' : 'none');
         }
       });
+      loadPlaces();
       updateAttribution();
       listeners.forEach((listener) => listener());
     },

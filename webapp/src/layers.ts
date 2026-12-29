@@ -42,7 +42,10 @@ export const MAP_MAX_ZOOM = 22;
 /** Highest zoom level Mapterhorn's terrain tiles are available at. */
 const MAPTERHORN_MAX_ZOOM = 16;
 
-/** Town names, generated from OpenStreetMap by scripts/fetch-places.mjs and served with the site. */
+/**
+ * Town names, generated from OpenStreetMap by scripts/fetch-places.mjs and served with the site.
+ * The `places` source starts empty and is pointed here only once the names are shown (map.ts).
+ */
 export const PLACES_URL = new URL('places.geojson', location.href).href;
 
 /** Self-hosted, see public/fonts/README.md. Concatenated: URL() would encode the placeholders. */
@@ -113,7 +116,7 @@ export function createStyle(options: StyleOptions): StyleSpecification {
     states: geojson(STATES_URL),
     'state-labels': geojson(STATE_LABELS_URL),
     dem: demSource(),
-    places: geojson(PLACES_URL),
+    places: geojson(EMPTY_COLLECTION),
     drawings: geojson(options.drawings ?? EMPTY_COLLECTION),
     'drawing-labels': geojson(options.drawingLabels ?? EMPTY_COLLECTION),
   };

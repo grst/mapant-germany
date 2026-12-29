@@ -117,3 +117,33 @@ modifications to karttapullautin or the mapant-nf pipeline.
 I feel loading the mapant tiles is a bit slow, while the openfreemap tiles load
 almost instantly. Diagnose what's the issue (network request, rendering, etc.).
 Propose potential solutions, but do not implement anything yet.
+
+--------------------------------------------------------------------------------
+
+In Thüringen (and potentially other federal states) the overlay of places' names
+does not work. Can you pls check?
+
+> Cause: `scripts/fetch-places.mjs` hardcoded the states (BY, NW, BE, SL), so
+> `public/places.geojson` had no names for RP, BB, SN, TH. The script now reads
+> the states with an `archive` from `src/states.ts`; regenerated (14,186 →
+> 23,750 places, 1.9 → 3.1 MB). All tests pass except
+> `print.spec.ts:60` (vector PDF export), which fails without the change too.
+
+--------------------------------------------------------------------------------
+
+Can the place names be split up by federal state? Then the should be much
+smaller when loaded on-demand.
+
+> (Interrupted.) Actually, might be easier to generate another pmtiles and put
+> it on the R2 bucket. WDYT?
+
+> Measured places.geojson at ~340 KB gzipped (3.1 MB raw). Recommended against
+> PMTiles (tippecanoe + R2 upload step, PDF export rework) and per-state split
+> for now; instead defer loading the single file until it's drawn.
+
+yes, please implement it like that
+
+> The `places` source now starts empty; map.ts points it at places.geojson the
+> first time the layer is on and the zoom is >= MAP_MIN_ZOOM (retries after a
+> load error). New smoke test checks it isn't requested before then. All tests
+> pass except the pre-existing print.spec.ts:60 failure.
